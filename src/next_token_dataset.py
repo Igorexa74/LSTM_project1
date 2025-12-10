@@ -36,7 +36,6 @@ def collate_fn(batch):
     # дополняем тексты в батче padding'ом
     padded_contexts = pad_sequence(contexts, batch_first=True, padding_value=0)
 
-    # lengths = [len(text) for text in texts]
     lengths = torch.tensor([len(text) for text in contexts])
     # считаем маски
     masks = (padded_contexts != 0).long()

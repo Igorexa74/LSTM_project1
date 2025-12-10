@@ -68,7 +68,6 @@ for epoch in range(n_epochs):
         optimizer.zero_grad()
      
         output = model(x_batch, lengths)
-
         
         logits = output.reshape(-1, output.size(-1))  
         targets = y_batch.reshape(-1)   
@@ -80,10 +79,10 @@ for epoch in range(n_epochs):
         train_loss += loss.item()
 
 
-    # train_loss /= len(train_dataloader)
-    # print('train_loss: ', train_loss)
-    # val_loss, val_acc = evaluate(model, val_dataloader)
-    # print(f"Epoch {epoch+1} | Train Loss: {train_loss:.3f} | Val Loss: {val_loss:.3f} | Val Accuracy: {val_acc:.2%}")
+    train_loss /= len(train_dataloader)
+
+    val_loss, val_acc = evaluate(model, val_dataloader)
+    print(f"Epoch {epoch+1} | Train Loss: {train_loss:.3f} | Val Loss: {val_loss:.3f} | Val Accuracy: {val_acc:.2%}")
 
 
 
